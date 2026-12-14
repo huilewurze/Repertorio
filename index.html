@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu repertório e lazer</title>
+<meta name="claude:search" content="Página pessoal em português com três abas: lugares para visitar com link para o mapa, lista de filmes e séries para marcar como vistos, receitas detalhadas. Funciona como um caderno de listas, parecido com o Google Keep, mas com links e marcações.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#3f6b4f">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4ef;--ink:#1f2a24;--mut:#5d6b63;--ac:#3f6b4f;--on:#fff;--wine:#7a2e3a;--line:#d5dbd2;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a17;--ink:#e6ebe5;--mut:#9aa89f;--ac:#8dbb9c;--on:#10150f;--wine:#d98a98;--line:#2e3832;--card:#1c231f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a17;--ink:#e6ebe5;--mut:#9aa89f;--ac:#8dbb9c;--on:#10150f;--wine:#d98a98;--line:#2e3832;--card:#1c231f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:9;border-bottom:1px solid var(--line);padding:.8rem 1rem .6rem}
+h1{font-size:1.25rem;margin:0 0 .5rem;font-weight:600}
+nav{display:flex;gap:.3rem;overflow-x:auto}
+nav button{font:inherit;font-size:.95rem;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+main{max-width:44rem;margin:0 auto;padding:1rem}
+h2{font-size:1.1rem;margin:1.6rem 0 .4rem;color:var(--wine)}
+p.s{color:var(--mut);font-size:.92rem;margin:.2rem 0 .8rem}
+.it{display:flex;gap:.65rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.it input{margin-top:.4rem;accent-color:var(--ac);width:1.1rem;height:1.1rem;flex:none}
+.it>div{flex:1;min-width:0}
+.it small{display:block;color:var(--mut);font-size:.86rem;line-height:1.45}
+.it input:checked+div label{text-decoration:line-through;opacity:.55}
+a{color:var(--ac)}
+details{border:1px solid var(--line);border-radius:6px;margin:.5rem 0;background:var(--card)}
+summary{cursor:pointer;padding:.7rem .9rem;font-weight:600}
+details>div{padding:0 .9rem .9rem}
+details b{display:block;margin:.6rem 0 .1rem}
+ol,ul{margin:.2rem 0;padding-left:1.25rem}
+li{margin:.2rem 0}
+.nt{color:var(--mut);font-size:.86rem;margin-top:.6rem}
+textarea{width:100%;min-height:13rem;font:inherit;font-size:.9rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.6rem}
+.btn{font:inherit;margin:.5rem .6rem .5rem 0;padding:.45rem 1rem;border:0;border-radius:6px;background:var(--ac);color:var(--on);cursor:pointer}
+[hidden]{display:none!important}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+<h1>Meu repertório e lazer</h1>
+<nav role="tablist" id="tabs"></nav>
+</header>
+<main id="main"></main>
+<script>
+var S={};
+try{S=JSON.parse(localStorage.getItem('rl')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('rl',JSON.stringify(S))}catch(e){}}
+var n=0;
+function row(k,t,sm,def){var id='c'+(n++);var on=S[k]===undefined?!!def:S[k];return '<div class="it"><input type="checkbox" id="'+id+'" data-k="'+k+'"'+(on?' checked':'')+'><div><label for="'+id+'">'+t+'</label><small>'+(sm||'')+'</small></div></div>'}
+function map(name,id){return '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name)+'&query_place_id='+id+'">abrir no mapa</a>'}
+function jw(t){return '<a target="_blank" rel="noopener" href="https://www.justwatch.com/br/busca?q='+encodeURIComponent(t)+'">onde assistir</a>'}
+
+var places=[
+['Corvus Taverna Contemporânea','R. Pedro Botti, 11, Passos, Juiz de Fora. Hambúrgueres e chope; abre de quarta a domingo à noite. Fica no segundo andar, só por escada.','ChIJq3B9rQybmAARl7506kdkcGg'],
+['Queijaria La Porta','R. Márcio da Rocha Lima, 200, Belmiro Braga (MG). Café da manhã com degustação de queijos; fecha às segundas e pode ter espera por vaga.','ChIJjYpiUCmVmAARvFG0J2fhMkM'],
+['Borgo del Vino','BR-040, km 38, Areal (RJ). Pizzaria com adega e vista; preço alto, reserve e chegue cedo.','ChIJpalXUyJXmAARX5Rr5l1Wl6Y'],
+['Pousada Le Siramat','R. Caminho do Céu, 3000, Itaipava, Petrópolis. Vista elogiada; a estrada é difícil e faz frio no inverno.','ChIJh4dWbZarmQARP4hcHj_yguU'],
+['Locanda (Centro de Petrópolis)','Av. Ipiranga, 439, Centro, Petrópolis. Restaurante italiano.','ChIJC00CyLIHmQARiOlsEZEGDio'],
+['Vila Relicário','Av. das Andorinhas, 2525, Morro São João, Ouro Preto (MG). Hotel com restaurante, longe do centro; avaliações citam frio no inverno.','ChIJW9zPnCkLpAARaaCwVwLnz-8'],
+['Vila do Biribiri','Biribiri, Diamantina (MG). Vila histórica dentro de um parque; é a mais distante da lista.','ChIJd4Y5yr-6rgARdcxW66ObT7A'],
+['Fogón Asado (Gorriti)','Gorriti 3780, Buenos Aires. Asado em menu degustação, preço alto.','ChIJQRBT0mfLvJURo69vEnBXBRA'],
+['Fogón Asado (Uriarte)','Uriarte 1423, Buenos Aires. Mesma casa, outra unidade.','ChIJDY1kFaq1vJURdGHcaAqu0Z4']
+];
+var series=['Scorpion','The Pitt','The Beauty','Dead Set','True Detective','All American'];
+var filmes=[
+['Glass Onion','Netflix (anotado)'],['Diários de Motocicleta'],['Relatos Selvagens'],['O Mapa que Me Leva a Você'],
+['Sem Limites','Anotado como Netflix e também como 2018; confirme se são dois títulos'],
+['Dinheiro Suspeito','Netflix (anotado)'],['O Pacto','Netflix (anotado)'],['Caminhos do Crime','Prime Video (anotado)'],
+['Anônimo 2','Prime Video (anotado)'],['Dupla Perigosa','Prime Video (anotado)'],['Rápida Vingança'],['Nocaute'],
+['Herança de Sangue'],['Clube dos Vândalos'],['Cela 211'],['O Informante'],['O Homem da Máfia'],['Perdida (2023)'],
+['Águas Profundas'],['Apocalypto','Anotado: no final, indígenas veem as caravelas chegando'],['Histeria'],['The Longest Ride'],
+['Pequena Grande Vida'],['The Peanut Butter Falcon (2019)'],['Máquina de Guerra','Netflix; já visto',1],
+['Old Dog, New Tricks','Confirmar se é filme ou série'],['Dr. Monstro','Confirmar se é filme ou série']
+];
+var rec=[
+{t:'Brownie de banana com whey',g:'Proteicas',i:['2 bananas maduras','1 ovo médio','30 g de whey protein','15 g de cacau em pó','50 ml de leite desnatado','10 g de gotas de chocolate'],p:['Preaqueça a air fryer ou o forno a 180 °C por 5 minutos.','Amasse bem as bananas até virar um purê.','Misture o ovo, o whey, o cacau e o leite até a massa ficar homogênea. Acrescente as gotas de chocolate.','Passe para uma forminha untada e asse por 15 minutos, até firmar.','Espere amornar por 5 minutos antes de desenformar.'],n:'Sua anotação não trazia a temperatura; usei 180 °C. Ajuste ao seu forno.'},
+{t:'Aveia mexida de banana',g:'Proteicas',i:['1 banana madura','30 g de aveia em flocos','1 colher de chá de canela em pó','Iogurte grego e frutas frescas para servir'],p:['Amasse a banana até virar uma pasta.','Misture a aveia e a canela.','Aqueça uma frigideira antiaderente em fogo médio.','Despeje a mistura e mexa por 3 a 4 minutos, como um ovo mexido, até firmar.','Sirva com o iogurte e as frutas.'],n:'Sua anotação dizia 15 g de canela, o que parece erro; usei 1 colher de chá. O final do modo de preparo estava cortado.'},
+{t:'Arepas de frango',g:'Proteicas',i:['1 kg de peito de frango cru','4 ovos','1 colher de sopa de sal','1 pitada de pimenta-do-reino','Especiarias a gosto (cúrcuma e alho em pó)','2 colheres de sopa de farinha PAN (farinha de milho pré-cozida)'],p:['Corte o frango em cubos e processe até virar uma massa.','Junte os ovos, o sal, a pimenta, as especiarias e a farinha. Misture bem.','Modele 6 discos e deixe descansar uns 10 minutos para firmarem e não quebrarem.','Preaqueça a air fryer a 180 °C.','Cozinhe por 15 a 20 minutos, virando na metade, até dourar e não ficar rosado no centro.'],n:'Sua anotação não dizia se o frango é cru ou cozido nem o tempo; usei frango cru. Garanta que o centro esteja bem cozido.'},
+{t:'Sanduíche de ovo',g:'Proteicas',i:['3 ovos','20 g de requeijão light','1 pitada de sal','Tomate picado','Orégano a gosto','1 pão francês, de preferência integral'],p:['Cozinhe os ovos por 10 minutos em água fervente, esfrie em água gelada e descasque.','Amasse os ovos com o requeijão e o sal até formar uma pasta.','Misture o tomate e o orégano.','Abra o pão, recheie e sirva.']},
+{t:'Omelete de brócolis com queijo',g:'Proteicas',i:['2 a 3 ovos','Brócolis picado fino','Cebola, alho e sal a gosto','1 fio de azeite','1 fatia de queijo magro (muçarela ou minas)'],p:['Bata os ovos com o sal, a cebola e o alho picados e o brócolis.','Aqueça o azeite na frigideira em fogo médio.','Despeje a mistura e deixe firmar por uns 3 minutos.','Vire, cubra com o queijo e espere derreter.']},
+{t:'Charuto de repolho',g:'Proteicas',i:['1 folha grande de repolho (por porção)','150 g de patinho moído','80 g de arroz integral já cozido','100 g de passata de tomate','Alho em pó, sal e 1 rodela de cebola','1 pitada de bicarbonato (opcional, para reduzir a acidez da passata)'],p:['Cozinhe o repolho inteiro em água fervente por 10 a 15 minutos e separe as folhas.','Misture a carne, o arroz, o alho em pó e o sal.','Recheie a folha, dobre as pontas e enrole.','Tempere a passata com a cebola, o sal e o bicarbonato e espalhe um pouco no fundo de uma forma.','Coloque os charutos, cubra com o restante da passata e com papel-alumínio.','Asse a 180 °C por 35 minutos.'],n:'O guia original usava 30 g de arroz cru; com tampa e só 35 minutos o arroz cru pode não cozinhar, por isso indico o arroz já cozido.'},
+{t:'Hambúrguer com pão de cenoura',g:'Proteicas',i:['250 g de cenoura ralada','1 ovo','30 g de muçarela','Sal','120 a 150 g de patinho moído, só com sal','Alface e tomate','Molho: iogurte desnatado, limão e sal'],p:['Misture a cenoura, o ovo, a muçarela e o sal.','Forme 2 discos em uma assadeira com papel-manteiga e asse a 200 °C por 15 minutos.','Modele o hambúrguer e grelhe por uns 4 minutos de cada lado, até cozinhar por inteiro.','Misture o iogurte com o limão e o sal.','Monte com o disco de cenoura embaixo, o hambúrguer, a alface, o tomate, o molho e o outro disco.']},
+{t:'Mousse de banana e cacau',g:'Doces',i:['2 bananas médias','Cacau em pó 100% a gosto','1 colher de sopa de aveia (opcional)'],p:['Amasse as bananas em uma tigela.','Leve ao micro-ondas por 1 minuto.','Misture o cacau (e a aveia, se quiser) até ficar homogêneo.','Sirva morno ou leve à geladeira por 1 hora.']},
+{t:'Brookie',g:'Doces',i:['Brownie: 180 g de chocolate ao leite, 100 g de manteiga, 90 g de açúcar mascavo, 135 g de açúcar refinado, 1 colher de chá de baunilha, 20 g de cacau em pó, 3 ovos, 150 g de farinha de trigo, 1 xícara de chocolate meio amargo picado','Cookie: 100 g de manteiga, 1 ovo, 90 g de açúcar mascavo, 25 g de açúcar refinado, 1 colher de chá de baunilha, 175 g de farinha de trigo, 1 colher de chá de bicarbonato, 100 g de chocolate meio amargo, 1 pitada de sal'],p:['Preaqueça o forno a 180 °C e unte uma forma de uns 20 × 20 cm.','Brownie: derreta o chocolate ao leite com a manteiga. Misture os açúcares, a baunilha e os ovos. Junte o chocolate derretido, o cacau e a farinha, e por último o chocolate meio amargo. Espalhe na forma.','Cookie: bata a manteiga amolecida com os açúcares e a baunilha, junte o ovo, depois a farinha com o bicarbonato e o sal, e por último o chocolate.','Distribua a massa de cookie em pedaços sobre o brownie.','Asse por 30 a 35 minutos, até a borda dourar. Deixe esfriar antes de cortar.'],n:'Sua anotação tinha só os ingredientes; o modo de preparo, o tamanho da forma, a temperatura e o tempo são o padrão para esse tipo de receita. A baunilha do cookie estava como colher de sopa; usei colher de chá.'},
+{t:'Vaca preta',g:'Bebidas',i:['2 bolas de sorvete de creme','Cerca de 200 ml de Coca-Cola gelada (ou vinho tinto, na versão alternativa)'],p:['Coloque o sorvete em um copo alto.','Despeje a Coca-Cola devagar, para não transbordar a espuma.','Sirva na hora, com colher e canudo.']},
+{t:'Tinto de verano',g:'Bebidas',i:['Vinho tinto seco','Refrigerante sabor limão gelado','Gelo','Fatias de limão-siciliano'],p:['Encha uma taça grande com gelo e as fatias de limão.','Coloque o vinho até a metade e complete com o refrigerante, em partes iguais.','Mexa de leve e ajuste a proporção ao seu gosto.']}
+];
+
+function secLugares(){return '<p class="s">Confirme horários no Google antes de ir. Marque os lugares que você já visitou.</p>'+places.map(function(p,i){return row('p:'+i,p[0],p[1]+' '+map(p[0],p[2]))}).join('')}
+function secAssistir(){return '<h2>Séries</h2>'+series.map(function(s){return row('s:'+s,s,jw(s))}).join('')+'<h2>Filmes</h2>'+filmes.map(function(f){return row('f:'+f[0],f[0],(f[1]?f[1]+'. ':'')+jw(f[0]),f[2])}).join('')+'<p class="nt">O link abre uma busca no JustWatch, que mostra em quais serviços o título está. As indicações de Netflix e Prime Video são as que você anotou.</p>'}
+function secReceitas(){var gs=['Proteicas','Doces','Bebidas'];return gs.map(function(g){return '<h2>'+g+'</h2>'+rec.filter(function(r){return r.g===g}).map(function(r){return '<details><summary>'+r.t+'</summary><div><b>Ingredientes</b><ul>'+r.i.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><b>Modo de preparo</b><ol>'+r.p.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+(r.n?'<p class="nt">'+r.n+'</p>':'')+'</div></details>'}).join('')}).join('')+'<p class="nt">Anotado sem receita: Baden Baden língua de gato.</p>'}
+
+var tabs=[['Lugares',secLugares],['Assistir',secAssistir],['Receitas',secReceitas]];
+var cur=0;function save_ui(){return '<h2>Seu progresso</h2><p class="s">Exporte um arquivo com o que você marcou e guarde no notebook. Para voltar ao ponto em que estava, importe o arquivo.</p><button class="btn" id="ex">Exportar</button><button class="btn" id="im">Importar</button><input type="file" id="fi" accept=".json" hidden><span class="s" id="ms"></span>'}
+function bind(){var m=document.getElementById('ms');document.getElementById('ex').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='progresso-repertorio.json';a.click();m.textContent=' Arquivo gerado.'};var fi=document.getElementById('fi');document.getElementById('im').onclick=function(){fi.click()};fi.onchange=function(){var f=fi.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{S=JSON.parse(r.result);save();show(cur)}catch(e){m.textContent=' Arquivo inválido.'}};r.readAsText(f)}}
+var tn=document.getElementById('tabs'),mn=document.getElementById('main');
+function show(i){tn.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-selected',j===i)});n=0;cur=i;mn.innerHTML=tabs[i][1]()+save_ui();bind();window.scrollTo(0,0)}
+tabs.forEach(function(t,i){var b=document.createElement('button');b.setAttribute('role','tab');b.textContent=t[0];b.onclick=function(){show(i)};tn.appendChild(b)});
+document.addEventListener('change',function(e){var k=e.target.dataset&&e.target.dataset.k;if(k){S[k]=e.target.checked;save()}});
+show(0);
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
+</script>
+</body>
+</html>
